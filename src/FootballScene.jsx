@@ -40,8 +40,15 @@ export const FootballScene = () => {
   const isOutro=f>=introFrames+6*segment;
   const pop=spring({frame:local,fps,config:{damping:13,stiffness:100}});
   const goalFlash=interpolate(local,[520,540,580,640],[0,.9,0,0],clamp);
-  const ballX=interpolate(local,[0,360,520,700,1399],[260,700,930,1450,1450],clamp);
-  const ballY=interpolate(local,[0,360,520,700,1399],[755,730,650,440,440],clamp);
+  const runIn=interpolate(local,[0,180,420,560,1399],[0,1,1,0,0],clamp);
+  const celebration=interpolate(local,[500,570,650,1399],[0,1,1,1],clamp);
+  const runnerX=interpolate(local,[0,180,420,560,1399],[350,520,760,760,760],clamp);
+  const runnerY=interpolate(local,[0,180,420,560,1399],[0,-24,0,0,0],clamp)+Math.sin(local/5)*5*runIn;
+  const defenderX=interpolate(local,[0,350,560,1399],[1160,1040,1010,1010],clamp);
+  const defenderTilt=interpolate(local,[0,390,500,1399],[0,-.08,.28,.28],clamp);
+  const ballX=interpolate(local,[0,180,350,500,560,1399],[260,470,820,1220,1510,1510],clamp);
+  const ballY=interpolate(local,[0,180,350,500,560,1399],[755,730,660,510,420,420],clamp);
+  const ballScale=interpolate(local,[0,350,560,1399],[1,1.12,.85,.85],clamp);
   const card=interpolate(local,[610,670,1399],[0,1,1],clamp);
   const title=interpolate(f,[0,35,260],[0,1,1],clamp);
   const showScore=!isIntro&&!isOutro;
@@ -67,11 +74,22 @@ export const FootballScene = () => {
         <text x="960" y="900" textAnchor="middle" fill="#d8e7ef" fontSize="32" letterSpacing="8">6 GOALS • 1 WILD FIRST HALF</text>
       </g>:null}
       {!isIntro&&!isOutro?<g>
-        <g transform={`translate(0 ${interpolate(local,[0,400,600,1399],[0,-15,0,0],clamp)})`}>
-          <Player x={560} y={790} shirt={event.shirt} accent={event.accent} number={event.number} scale={1.9} celebrate={local>550}/>
-          <Player x={1060} y={750} shirt={idx%2===0?"#d52d35":"#f5f2e9"} number="4" scale={1.2}/>
-          <Player x={1260} y={730} shirt={idx%2===0?"#f5f2e9":"#d52d35"} number="2" scale={1.1}/>
-          <g transform={`translate(${ballX} ${ballY}) rotate(${local*2})`}><circle r="24" fill="#fff" stroke="#111" strokeWidth="4"/><path d="M0 -13L12 -4L8 11H-8L-12 -4Z" fill="#111"/></g>
+        <g transform={`translate(${runnerX-560} ${runnerY})`}>
+          <Player x={560} y={790} shirt={event.shirt} accent={event.accent} number={event.number} scale={1.9} celebrate={celebration>.55}/>
+        </g>
+        <g transform={`translate(${defenderX} 750) rotate(${defenderTilt*35})`}>
+          <Player x={0} y={0} shirt={idx%2===0?"#d52d35":"#f5f2e9"} number="4" scale={1.2}/>
+        </g>
+        <g transform={`translate(${1260+Math.sin(local/12)*18} ${730+Math.cos(local/10)*8}) rotate(${Math.sin(local/9)*12})`}>
+          <Player x={0} y={0} shirt={idx%2===0?"#f5f2e9":"#d52d35"} number="2" scale={1.1}/>
+        </g>
+        <g transform={`translate(${ballX} ${ballY}) rotate(${local*8}) scale(${ballScale})`}>
+          <ellipse cx="-38" cy="10" rx="48" ry="9" fill="#fff" opacity=".24"/>
+          <circle r="24" fill="#fff" stroke="#111" strokeWidth="4"/>
+          <path d="M0 -13L12 -4L8 11H-8L-12 -4Z" fill="#111"/>
+        </g>
+        <g opacity={interpolate(local,[520,560,720,850],[0,1,1,0],clamp)}>
+          {Array.from({length:22},(_,i)=><circle key={i} cx={760+Math.sin(i*2.4)*180} cy={610+Math.cos(i*1.7)*130+((local-560)*.3)} r={5+i%4} fill={i%2?"#f7d76a":"#fff"}/>)}
         </g>
         <circle cx="960" cy="520" r="240" fill="#fff" opacity={goalFlash*.28} filter="url(#glow)"/>
         <g opacity={card} transform={`translate(0 ${(1-pop)*45})`}>
