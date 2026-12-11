@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "remotion studio src/index.jsx",
-    "render": "remotion render src/index.jsx FootballGoal out/football-goal.mp4"
+    "render": "remotion render src/index.jsx BolalerrRecap out/bolalerr-recap.mp4"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.300",
