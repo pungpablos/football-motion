@@ -1,0 +1,15 @@
+{
+  "name": "football-motion",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio src/index.jsx",
+    "render": "remotion render src/index.jsx FootballGoal out/football-goal.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.300",
+    "remotion": "^4.0.300",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
