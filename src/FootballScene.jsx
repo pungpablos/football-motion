@@ -11,7 +11,8 @@ const events = [
 ];
 
 const clamp = {extrapolateLeft:"clamp", extrapolateRight:"clamp"};
-const Player = ({x,y,shirt,accent,number,scale=1,celebrate=false,flip=false}) => (
+const Player = ({x,y,shirt,accent,number,scale=1,celebrate=false,flip=false,look="generic"}) => (
+  // Distinctive stylized silhouettes: hair, beard and face shape help viewers identify each player.
   <g transform={`translate(${x} ${y}) scale(${flip?-scale:scale} ${scale})`}>
     <ellipse cx="0" cy="66" rx="31" ry="8" fill="#001b12" opacity=".32"/>
     <path d="M-17 18 L-22 57 L-7 59 L0 31 L8 59 L23 57 L16 18Z" fill="#182033"/>
@@ -21,10 +22,16 @@ const Player = ({x,y,shirt,accent,number,scale=1,celebrate=false,flip=false}) =>
     <path d="M-8 -24 L0 -11 L8 -24" fill="none" stroke={accent} strokeWidth="4"/>
     <text x="0" y="10" textAnchor="middle" fontSize="18" fontWeight="900" fill={shirt==="#d52d35"?"#fff":"#202020"}>{number}</text>
     <path d={celebrate?"M-23 -12 L-47 -48 M23 -12 L47 -48":"M-23 -12 L-39 15 M23 -12 L39 15"} stroke="#bd8867" strokeWidth="10" strokeLinecap="round"/>
-    <path d="M-11 -35 Q-21 -57 -3 -68 Q18 -74 25 -52 L22 -31Z" fill="#241b18"/>
-    <ellipse cx="0" cy="-39" rx="25" ry="28" fill="#c98f6c"/>
-    <path d="M-24 -44 Q-20 -75 7 -70 Q28 -66 25 -43 Q8 -57 -5 -54 Q-14 -49 -24 -44Z" fill="#241b18"/>
+    <ellipse cx="0" cy="-39" rx={look==="odegaard"?24:25} ry={look==="gyokeres"?29:27} fill={look==="odegaard"?"#e6b98e":look==="mbappe"?"#985f46":look==="bellingham"?"#9a634c":"#bd8565"}/>
+    {look==="mbappe"?<path d="M-24 -47 Q-22 -70 0 -69 Q23 -68 24 -47 L18 -51 L12 -60 L4 -53 L-5 -61 L-14 -52Z" fill="#171717"/>:null}
+    {look==="diomande"?<path d="M-25 -45 Q-22 -72 0 -69 Q24 -67 25 -44 L15 -53 L6 -58 L-3 -52 L-15 -55Z" fill="#151515"/>:null}
+    {look==="odegaard"?<path d="M-25 -45 Q-19 -75 5 -72 Q27 -67 24 -42 Q12 -56 1 -57 Q-12 -55 -25 -45Z" fill="#d5ad70"/>:null}
+    {look==="gyokeres"?<g><path d="M-25 -44 Q-22 -72 5 -70 Q28 -63 24 -40 L12 -53 L-5 -55Z" fill="#35241d"/><path d="M-19 -29 Q0 -17 19 -29 L17 -18 Q0 -7 -17 -18Z" fill="#35241d"/></g>:null}
+    {look==="bellingham"?<path d="M-26 -44 Q-28 -68 -10 -72 Q-2 -80 8 -70 Q27 -70 26 -44 L18 -51 L12 -57 L5 -51 L-2 -59 L-10 -52 L-18 -57Z" fill="#171412"/>:null}
+    {look==="generic"?<path d="M-24 -44 Q-20 -75 7 -70 Q28 -66 25 -43 Q8 -57 -5 -54 Q-14 -49 -24 -44Z" fill="#241b18"/>:null}
     <ellipse cx="-9" cy="-39" rx="3.3" ry="4" fill="#171717"/><ellipse cx="9" cy="-39" rx="3.3" ry="4" fill="#171717"/>
+    {look==="gyokeres"?<path d="M-13 -34 Q0 -29 13 -34" stroke="#35241d" strokeWidth="5" fill="none" strokeLinecap="round"/>:null}
+    {look==="odegaard"?<path d="M-15 -47 L-3 -45 M4 -45 L16 -47" stroke="#8d5d3d" strokeWidth="2.5" fill="none"/>:null}
     <path d={celebrate?"M-9 -25 Q0 -13 10 -25":"M-7 -26 Q0 -21 8 -26"} stroke="#6c352d" strokeWidth="2.8" fill="none" strokeLinecap="round"/>
   </g>
 );
@@ -75,7 +82,7 @@ export const FootballScene = () => {
       </g>:null}
       {!isIntro&&!isOutro?<g>
         <g transform={`translate(${runnerX-560} ${runnerY})`}>
-          <Player x={560} y={790} shirt={event.shirt} accent={event.accent} number={event.number} scale={1.9} celebrate={celebration>.55}/>
+          <Player x={560} y={790} shirt={event.shirt} accent={event.accent} number={event.number} scale={1.9} celebrate={celebration>.55} look={idx===0||idx===3?"mbappe":idx===1?"diomande":idx===2?"odegaard":idx===4?"gyokeres":"bellingham"}/>
         </g>
         <g transform={`translate(${defenderX} 750) rotate(${defenderTilt*35})`}>
           <Player x={0} y={0} shirt={idx%2===0?"#d52d35":"#f5f2e9"} number="4" scale={1.2}/>
