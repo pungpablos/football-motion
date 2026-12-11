@@ -1,27 +1,55 @@
-BOLALERR — NASKAH KOMENTATOR
-Arsenal 2–4 Real Madrid | 10 Desember 2026 WIB
-Catatan: ini naskah narasi orisinal untuk voice-over AI, bukan rekaman komentator TV.
+BOLALERR — DUA KOMENTATOR (VOICE-OVER AI)
+Arsenal 2–4 Real Madrid | Recap animasi
+Format suara:
+KOMENTATOR 1 = play-by-play, suara bersemangat dan dramatis.
+KOMENTATOR 2 = co-commentator, santai, lucu, suka roasting.
+Gunakan dua suara AI yang berbeda. Jangan meniru suara komentator TV atau orang terkenal.
 
 PEMBUKA
-"Selamat datang di Bolalerr! Malam Liga Champions yang benar-benar gila. Arsenal menjamu Real Madrid, dan enam gol tercipta hanya dalam satu babak. Siapkan diri kalian!"
+K1: "Selamat datang di BOLALERR! Arsenal menghadapi Real Madrid dalam malam Liga Champions yang penuh drama!"
+K2: "Dan saya cuma mau bilang satu hal: semoga lini belakang Arsenal sudah sarapan. Sepertinya bakal kerja lembur!"
+K1: "Enam gol tercipta di babak pertama. Kita mulai!"
 
-02' — KYLIAN MBAPPÉ
-"Baru dua menit pertandingan berjalan... MBAPPÉÉÉ! Real Madrid langsung memukul! Pertahanan Arsenal bahkan belum sempat pemanasan!"
+02' — KYLIAN MBAPPÉ (0–1)
+K1: "Baru dua menit! Mbappé menerima bola... MBAPPÉÉÉ! GOLLLL! Madrid langsung memimpin!"
+K2: "Dua menit, bro! Arsenal bahkan belum selesai pemanasan. Kiper baru mau atur napas!"
+K1: "Awal yang benar-benar mengejutkan!"
 
-04' — YAN DIOMANDE
-"Empat menit! Empat menit dan Madrid sudah unggul dua gol! Emirates mendadak sunyi. Arsenal, bangun... ini bukan mode latihan!"
+04' — YAN DIOMANDE (0–2)
+K1: "Madrid menyerang lagi! Diomande! GOL! Dua kosong!"
+K2: "Empat menit, dua gol. Ini pertandingan bola atau iklan kilat?"
+K1: "Emirates terdiam, Madrid sedang berpesta!"
 
-13' — MARTIN ØDEGAARD
-"ØDEGAARD! Arsenal akhirnya membalas! Kapten memberi harapan, dan stadion kembali hidup!"
+13' — MARTIN ØDEGAARD (1–2)
+K1: "Arsenal mencoba bangkit... ØDEGAARD! GOL! Kapten memberi harapan!"
+K2: "Nah! Akhirnya ada yang bangunin Arsenal. Sekarang baru mulai main bolanya!"
+K1: "Stadion kembali bergemuruh!"
 
-19' — KYLIAN MBAPPÉ
-"MBAPPÉ LAGI! Ya ampun, pemain ini seperti punya tombol turbo! Arsenal baru mau bangkit, Madrid langsung mematikan lampunya!"
+19' — KYLIAN MBAPPÉ (1–3)
+K1: "Madrid datang lagi... Mbappé! MBAPPÉ! GOL KEDUA UNTUK DIA!"
+K2: "Tolong, ada yang periksa tombol sprint Mbappé. Kayaknya macet di posisi turbo!"
+K1: "Arsenal kembali tertinggal dua gol!"
 
-38' — VIKTOR GYÖKERES
-"GYÖKERES! Arsenal belum menyerah! Umpan Declan Rice, penyelesaian yang mantap. Masih ada pertandingan!"
+38' — VIKTOR GYÖKERES (2–3)
+K1: "Declan Rice mengirim bola... Gyökeres! GOL! Arsenal memperkecil ketertinggalan!"
+K2: "Masih hidup! Jangan matikan TV dulu, Gooners!"
+K1: "Dua-tiga, pertandingan kembali panas!"
 
-45+3' — JUDE BELLINGHAM
-"BELLINGHAM! Tepat sebelum turun minum! Madrid menambah luka. Enam gol di babak pertama—bek Arsenal mungkin ingin peluit istirahat datang lebih cepat!"
+45+3' — JUDE BELLINGHAM (2–4)
+K1: "Kesempatan terakhir sebelum jeda... Bellingham! GOLLL! Madrid menambah keunggulan!"
+K2: "Waduh. Baru mau istirahat, eh malah dapat PR tambahan buat babak kedua!"
+K1: "Empat-dua untuk Real Madrid di babak pertama!"
 
 PENUTUP
-"Arsenal dua, Real Madrid empat. Enam gol, drama tanpa henti! Ini Bolalerr—tempat sepak bola, animasi, dan sedikit kekacauan bertemu. Jangan lupa subscribe. Sampai jumpa di pertandingan berikutnya!"
+K1: "Skor akhir: Arsenal dua, Real Madrid empat. Enam gol dan drama luar biasa!"
+K2: "Kalau pertahanan bisa ngomong, mungkin sekarang lagi minta cuti!"
+K1: "Terima kasih sudah menonton BOLALERR!"
+K2: "Klik subscribe, nyalakan lonceng, dan sampai jumpa di pertandingan berikutnya!"
+
+CATATAN PRODUKSI AUDIO
+- Buat satu file audio terpisah untuk setiap dialog agar timing mudah diatur.
+- K1: suara pria dewasa, lantang, artikulasi jelas, tempo cepat saat peluang dan gol.
+- K2: suara pria dewasa berbeda karakter, santai, jenaka, timing komedi.
+- Tambahkan ambience stadion pelan di bawah dialog; naikkan sorakan saat gol.
+- Tambahkan efek tendangan/bola dan sting musik pendek saat pergantian segmen.
+- Jangan gunakan rekaman siaran TV atau meniru suara komentator tertentu.
